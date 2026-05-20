@@ -1,0 +1,92 @@
+# GhostMap scope template — copy this when adding a new program.
+#
+# Defaults are STRICT: active mutation off, internal-flavored paths
+# excluded. Loosen only after reading the program's rules and
+# confirming the action is permitted in writing.
+
+program: TEMPLATE_REPLACE_ME
+platform: hackerone   # or bugcrowd / intigriti / private / self
+
+in_scope:
+  hosts:
+    # Add the exact hosts the program lists as in-scope.
+    # Use "*.example.com" for subdomain wildcards. The wildcard
+    # also matches the apex example.com.
+    - example.com
+    - "*.example.com"
+  url_patterns: []
+    # Optional regex allowlist for narrow path-level scope.
+    # Example: only /api/v2/* is in scope:
+    # - "^https://example\\.com/api/v2/"
+
+out_of_scope:
+  hosts: []
+    # Add subsidiaries, third-party hosts, or specific subdomains
+    # the program excludes. Even one entry here protects you from
+    # an accidental pivot during the scan.
+
+  # Comprehensive path-level exclusions for "internal" surfaces.
+  # The candidate generator probes a wordlist that includes all of
+  # the below — these patterns prevent it from hitting any of them.
+  # ADD to this list whenever a program excludes a specific path.
+  path_patterns:
+    # Admin / management
+    - "^/admin"
+    - "^/dashboard"
+    - "^/console"
+    - "^/portal"
+    - "^/manage"
+    - "^/management"
+    # Internal / employee
+    - "^/internal"
+    - "^/employee"
+    - "^/staff"
+    - "^/_internal"
+    # Staging / dev / preview
+    - "^/staging"
+    - "^/stage"
+    - "^/dev"
+    - "^/development"
+    - "^/preview"
+    - "^/sandbox"
+    - "^/test"
+    - "^/qa"
+    - "^/uat"
+    # Release tracks
+    - "^/beta"
+    - "^/alpha"
+    - "^/canary"
+    - "^/experimental"
+    - "^/labs"
+    # Debug / diagnostic
+    - "^/debug"
+    - "^/diagnostics"
+    - "^/health"
+    - "^/healthz"
+    - "^/status"
+    - "^/metrics"
+    - "^/_status"
+    # Generic guesses
+    - "^/hidden"
+    - "^/secret"
+    - "^/private"
+    - "^/restricted"
+
+permissions:
+  # DEFAULT: active mutation OFF. Most programs allow IDOR
+  # *identification* (passive) but require manual confirmation
+  # rather than automated mutation. Flip to true only after
+  # reading the program's rules in writing.
+  active_idor_testing: false
+  hidden_route_probing: true
+  authenticated_scanning: false
+
+notes: |
+  Source: <paste HackerOne / Bugcrowd / Intigriti URL here>
+  Last verified: YYYY-MM-DD
+
+  Re-read the program page before EVERY scan. Scope changes
+  silently — assets get added or removed without notice.
+
+  Active mutation policy: <paste relevant clause from program rules>
+  Authenticated scanning policy: <paste relevant clause>

@@ -1,0 +1,237 @@
+Metadata-Version: 2.1
+Name: ghostmap
+Version: 0.1.0
+Summary: Behavioral web attack surface mapper - see how attackers reach your data
+Home-page: https://github.com/yourusername/ghostmap
+Author: Andrew Gonzaga
+Author-email: andrew.lira.gonzaga@gmail.com
+License: UNKNOWN
+Description: # GhostMap
+        
+        **Behavioral web attack surface mapper** - See how attackers reach your data
+        
+        GhostMap doesn't just scan for vulnerabilities. It maps the behavioral attack surface of web applications by reconstructing how user input flows through the system, revealing hidden attack paths that traditional scanners miss.
+        
+        ##  What Makes GhostMap Different
+        
+        Traditional security scanners find known vulnerabilities.  
+        **GhostMap shows you attack chains.**
+        
+        It answers: **"How can an attacker reach sensitive data?"**  
+        Not just: **"Here's a list of issues."**
+        
+        ### Key Features
+        
+        - ** Runtime Network Observation** - Captures hidden API calls using Playwright
+        - ** Attack Path Modeling** - Maps single-step and multi-step exploit chains
+        - ** Hidden Route Discovery** - Mines JavaScript for undocumented endpoints
+        - ** Endpoint Intelligence** - Classifies endpoints (auth, admin, API, etc.)
+        - ** Auto-Prioritization** - Scores endpoints by exploitability
+        - ** Interaction Testing** - Tests for hidden functionality (Easter eggs, dev features)
+        - ** Form-API Correlation** - Links frontend forms to backend endpoints
+        - ** Risk Grading** - A-F grade system for overall attack surface
+        
+        ##  Quick Start
+        
+        ### Installation
+        
+        ```bash
+        # Clone the repository
+        git clone https://github.com/yourusername/ghostmap.git
+        cd ghostmap
+        
+        # Install in development mode
+        pip install -e .
+        
+        # Install Playwright browsers
+        playwright install
+        ```
+        
+        ### Basic Usage
+        
+        ```bash
+        # Scan a target
+        ghostmap example.com
+        
+        # Verbose output with all details
+        ghostmap example.com -v
+        
+        # Run automated safety checks
+        ghostmap example.com --auto-test
+        ```
+        
+        ### Example Output
+        
+        ```
+        === Priority Endpoints ===
+        [score=89] [auth] 200 /api/auth/token
+          - contains authentication keywords
+          - accepts credentials
+          - found in network traffic
+        
+        === Recommended Manual Tests ===
+        [score=92] [auth] /api/auth/login
+          - Test SQL injection in username
+          - Test authentication bypass
+          - Test password brute force protection
+        
+        === Risk Summary ===
+        Grade: C
+        Score: 67
+        Findings: 12
+        Attack Paths: 8
+        Multi-Step Chains: 3
+        ```
+        
+        ##  Use Cases
+        
+        ### Bug Bounty Hunting
+        GhostMap excels at finding:
+        - Hidden admin panels
+        - Undocumented API endpoints
+        - Authentication bypass chains
+        - Token leakage in URLs
+        - Form-to-API injection points
+        
+        ### Security Auditing
+        - Map complete attack surface before pentesting
+        - Identify high-priority targets for manual testing
+        - Document attack paths for reports
+        - Verify security posture over time
+        
+        ### Development
+        - Understand how your frontend talks to your backend
+        - Debug hidden API flows
+        - Find unintentional endpoint exposure
+        - Map SPA (Single Page Application) behavior
+        
+        ## Architecture
+        
+        ```
+        GhostMap Pipeline:
+        ┌─────────────┐
+        │   Crawler   │ → Visits pages, captures network traffic
+        └─────────────┘
+               ↓
+        ┌─────────────┐
+        │  Analyzers  │ → Security, Response, Discovery engines
+        └─────────────┘
+               ↓
+        ┌─────────────┐
+        │   Modeler   │ → Attack paths, correlations, priorities
+        └─────────────┘
+               ↓
+        ┌─────────────┐
+        │   Output    │ → Findings, recommendations, risk score
+        └─────────────┘
+        ```
+        
+        ### Core Modules
+        
+        - **core/** - Playwright-based crawler with network interception
+        - **analyzer/** - Security finding engines
+        - **discovery/** - Hidden route discovery and clue mining
+        - **graph/** - Attack surface graph building
+        - **output/** - Report generation
+        
+        ##  Advanced Usage
+        
+        ### Verbose Output
+        ```bash
+        ghostmap target.com --verbose
+        ghostmap target.com -v
+        ```
+        Shows:
+        - Attack paths
+        - Multi-step chains
+        - Hidden route candidates
+        - Form-API correlations
+        - Script clues
+        - Full endpoint intelligence
+        
+        ### Automated Testing
+        ```bash
+        ghostmap target.com --auto-test
+        ghostmap target.com -at
+        ```
+        Runs safe, non-destructive automated checks on discovered endpoints.
+        
+        ### Output to File
+        ```bash
+        ghostmap target.com -v > scan-report.txt
+        ```
+        
+        ## 📊 Understanding the Output
+        
+        ### Risk Grades
+        - **A:** Minimal attack surface (score 0-20)
+        - **B:** Low risk (score 21-40)
+        - **C:** Moderate risk (score 41-60)
+        - **D:** High risk (score 61-80)
+        - **F:** Critical risk (score 81+)
+        
+        ### Severity Levels
+        - **HIGH:** Immediate security concern
+        - **MEDIUM:** Worth investigating
+        - **LOW:** Minor issue or informational
+        - **INFO:** Interesting but not concerning
+        
+        ### Confidence Levels
+        - **CONFIRMED:** High confidence in finding
+        - **HIGH:** Strong evidence
+        - **MEDIUM:** Some evidence
+        - **LOW:** Speculative
+        
+        ##  Contributing
+        
+        Contributions are welcome! Areas of interest:
+        - Additional detection rules
+        - New endpoint classifiers
+        - Improved clue mining patterns
+        - Performance optimizations
+        - Documentation improvements
+        
+        ##  Ethical Use
+        
+        GhostMap is designed for:
+        - ✅ Authorized security testing
+        - ✅ Bug bounty programs
+        - ✅ Your own applications
+        - ✅ Educational purposes
+        
+        **Always obtain proper authorization before scanning targets you don't own.**
+        
+        ##  License
+        
+        MIT License - see LICENSE file for details
+        
+        ##  Acknowledgments
+        
+        Built with:
+        - [Playwright](https://playwright.dev/) - Browser automation
+        - Python 3.8+ - Core language
+        
+        ##  Contact
+        
+        **Author:** Andrew Gonzaga  
+        **Project:** https://github.com/yourusername/ghostmap  
+        **Issues:** https://github.com/yourusername/ghostmap/issues
+        
+        ---
+        
+        **GhostMap** - See how attackers reach your data 
+        
+Platform: UNKNOWN
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Information Technology
+Classifier: Topic :: Security
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
