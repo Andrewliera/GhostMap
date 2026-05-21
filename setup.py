@@ -8,10 +8,10 @@ setup(
     version="0.1.0",
     author="Andrew Gonzaga",
     author_email="andrew.lira.gonzaga@gmail.com",
-    description="Behavioral web attack surface mapper - see how attackers reach your data",
+    description="Behavioral web reconnaissance tool for authorized bug bounty research",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/ghostmap",  # to be included when i feel like adding it to github
+    url="https://github.com/Andrewliera/GhostMap",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 3 - Alpha",
@@ -20,15 +20,16 @@ setup(
         "Topic :: Security",
         "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.8",
-        "Programming Language :: Python :: 3.9",
         "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
     ],
-    python_requires=">=3.8",
+    python_requires=">=3.10",
     install_requires=[
         "playwright>=1.40.0",
+        "pyyaml>=6.0",
+        "requests>=2.31.0",
+        "beautifulsoup4>=4.12.0",
     ],
     entry_points={
         "console_scripts": [
