@@ -1,6 +1,0 @@
-analyzer
-core
-discovery
-graph
-output
-tests
