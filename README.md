@@ -1,3 +1,4 @@
+![CI](https://github.com/Andrewliera/GhostMap/actions/workflows/ci.yml/badge.svg)
 # GhostMap
 
 A behavioral web reconnaissance tool for authorized bug bounty research.
