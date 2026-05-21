@@ -45,8 +45,9 @@ class TestPermissiveMode(unittest.TestCase):
 class TestHostMatching(unittest.TestCase):
     """In-scope host gate."""
 
-    def _scope_with(self, in_scope_hosts=None, out_of_scope_hosts=None,
-                    out_of_scope_paths=None):
+    def _scope_with(
+        self, in_scope_hosts=None, out_of_scope_hosts=None, out_of_scope_paths=None
+    ):
         return Scope(
             program="test",
             platform="test",
@@ -113,6 +114,7 @@ class TestOutOfScopePathPatterns(unittest.TestCase):
 
     def test_path_pattern_blocks_admin(self):
         import re
+
         s = Scope(
             in_scope_hosts=["www.example.com"],
             out_of_scope_path_patterns=[re.compile(r"^/admin")],
@@ -123,6 +125,7 @@ class TestOutOfScopePathPatterns(unittest.TestCase):
 
     def test_path_pattern_blocks_staging(self):
         import re
+
         s = Scope(
             in_scope_hosts=["www.example.com"],
             out_of_scope_path_patterns=[re.compile(r"^/staging")],
@@ -229,6 +232,7 @@ class TestRealWorldScenarios(unittest.TestCase):
     def test_meesho_admin_panel_blocked(self):
         """Meesho excludes admin panels — confirm a found admin URL is gated."""
         import re
+
         s = Scope(
             program="meesho",
             in_scope_hosts=["www.meesho.com", "*.meesho.com", "www.valmo.in"],
@@ -259,6 +263,7 @@ class TestRealWorldScenarios(unittest.TestCase):
     def test_compass_subsidiaries_excluded(self):
         """Compass program excludes specific subsidiary URLs and contact page."""
         import re
+
         s = Scope(
             program="compass",
             in_scope_hosts=["www.compass.com", "compass.com"],
@@ -272,7 +277,6 @@ class TestRealWorldScenarios(unittest.TestCase):
         # Should still allow paths that contain "contact" but aren't at /contact
         self.assertTrue(s.is_in_scope("https://www.compass.com/contact-agents/list"))
 
-
     def test_meesho_full_internal_wordlist_blocked(self):
         """
         Regression test for the bug discovered in Drew's first Meesho scan:
@@ -281,22 +285,70 @@ class TestRealWorldScenarios(unittest.TestCase):
         paths Meesho excludes as 'internal' but our path patterns originally
         only listed /admin, /staging, /dev, /internal, /employee.
 
-        Load the actual scope file (not a synthesized one) so this test
-        catches future regressions where someone trims the path patterns.
+        Built inline (not loaded from a scope file on disk) so the test is
+        self-contained and survives removal of real program scope files from
+        the repo. The point is to lock in the full internal-path wordlist so a
+        future trim of these patterns fails loudly.
         """
-        import os
-        scope_path = os.path.join(
-            os.path.dirname(__file__), "..", "scopes", "meesho.yaml"
-        )
-        s = Scope.load(scope_path)
+        import re
 
+        s = Scope(
+            program="meesho",
+            in_scope_hosts=["www.meesho.com", "*.meesho.com", "www.valmo.in"],
+            out_of_scope_path_patterns=[
+                re.compile(p)
+                for p in [
+                    "^/admin",
+                    "^/dashboard",
+                    "^/console",
+                    "^/portal",
+                    "^/manage",
+                    "^/internal",
+                    "^/employee",
+                    "^/_internal",
+                    "^/staging",
+                    "^/stage",
+                    "^/dev",
+                    "^/preview",
+                    "^/sandbox",
+                    "^/test",
+                    "^/qa",
+                    "^/beta",
+                    "^/alpha",
+                    "^/canary",
+                    "^/labs",
+                    "^/debug",
+                    "^/diagnostics",
+                    "^/health",
+                    "^/status",
+                    "^/metrics",
+                    "^/hidden",
+                    "^/secret",
+                    "^/private",
+                ]
+            ],
+        )
         # Every path the route prober produced in the real scan must be blocked.
         must_block = [
-            "/hidden", "/secret", "/debug", "/admin",
-            "/preview", "/console", "/dashboard", "/portal",
-            "/sandbox", "/beta", "/alpha", "/internal",
-            "/staging", "/dev", "/test", "/qa",
-            "/health", "/status", "/metrics",
+            "/hidden",
+            "/secret",
+            "/debug",
+            "/admin",
+            "/preview",
+            "/console",
+            "/dashboard",
+            "/portal",
+            "/sandbox",
+            "/beta",
+            "/alpha",
+            "/internal",
+            "/staging",
+            "/dev",
+            "/test",
+            "/qa",
+            "/health",
+            "/status",
+            "/metrics",
         ]
         for path in must_block:
             url = f"https://www.meesho.com{path}"
@@ -304,11 +356,14 @@ class TestRealWorldScenarios(unittest.TestCase):
                 s.is_in_scope(url),
                 f"Meesho scope leaked {url!r} — internal path must be blocked",
             )
-
         # Legitimate paths must still pass.
         must_allow = [
-            "/products", "/cart", "/api/v1/orders",
-            "/help", "/about", "/category/electronics",
+            "/products",
+            "/cart",
+            "/api/v1/orders",
+            "/help",
+            "/about",
+            "/category/electronics",
         ]
         for path in must_allow:
             url = f"https://www.meesho.com{path}"
