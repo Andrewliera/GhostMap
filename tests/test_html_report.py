@@ -67,7 +67,7 @@ class TestHtmlReportRender(unittest.TestCase):
         scan = {
             "scope": {
                 "program": "meesho", "platform": "hackerone", "permissive": False,
-                "loaded_from": "scopes/meesho.yaml",
+                "loaded_from": "scopes/example.yaml",
                 "skipped_out_of_scope": [
                     {"url": "https://m.evil.com", "reason": "host not in scope"},
                     {"url": "https://www.meesho.com/admin",
